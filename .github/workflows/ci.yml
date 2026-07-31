@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # First-party action pinned by exact SemVer tag, which the standard allows.
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v7.0.1
       # Third-party action pinned by exact SemVer tag. Acceptable only for a
       # verified-creator immutable release, which the API cannot show, so this
       # routes the control to its attestation.
