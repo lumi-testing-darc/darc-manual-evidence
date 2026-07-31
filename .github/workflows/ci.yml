@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # First-party action pinned by exact SemVer tag, which the standard allows.
+      - uses: actions/checkout@v4.2.2
+      # Third-party action pinned by exact SemVer tag. Acceptable only for a
+      # verified-creator immutable release, which the API cannot show, so this
+      # routes the control to its attestation.
+      - uses: pnpm/action-setup@v4.0.0
+        with:
+          version: 9
+      - run: npm run build
